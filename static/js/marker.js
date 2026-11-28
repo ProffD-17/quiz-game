@@ -85,3 +85,15 @@ export function check_for_skip() {
         reset_streak();
     }
 }
+
+
+// make check button say 'reveal answer' when nothing is in it
+// this assumes there are no questions with no anwer 
+user_answer_input.addEventListener('input', () => {
+    if (user_answer_input.value == '') {
+        // today I learned that textContent is better than innerHTML
+        check_answer_btn.textContent = 'Reveal answer';
+    } else {
+        check_answer_btn.textContent = 'Check';
+    }
+});
