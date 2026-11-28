@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+    <h1>Make account/login</h1>
+    <form action="/account" method="post">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="cool_username1234589" required autofocus autocomplete="off">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="super_secret_password" required autocomplete="off">
+        <button type="submit" class="btn"></button>
+    </form>
+
+{% endblock %}
