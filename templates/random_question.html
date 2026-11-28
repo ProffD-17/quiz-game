@@ -1,9 +1,14 @@
 {% extends 'question.html' %}
+{% block test_btn %}
+    <button id="update-streak">Test update top streak</button>
+{% endblock %}
+
 {% block scripts %}
 
     <!-- get data from form and pass it into js -->
     <script>
         const difficulty = {{ difficulty | tojson }};
+        const user_id = {{ user_id | tojson }};
         const gamemode = 'random';
     </script>
     

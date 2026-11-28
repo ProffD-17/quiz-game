@@ -18,3 +18,4 @@ const check_answer_btn = document.querySelector('#check');
 const streak_p = document.querySelector('#streak');
 // shows user their top streak
 const top_streak_p = document.querySelector('#top-streak');
+

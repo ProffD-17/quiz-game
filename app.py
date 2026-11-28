@@ -1,5 +1,5 @@
 # imports
-from flask import Flask, render_template, request, session, redirect
+from flask import Flask, render_template, request, session, redirect, jsonify
 from flask_session import Session # for tracking if users are logged in
 from cs50 import SQL # for db
 import bcrypt # for password hashing
@@ -40,7 +40,26 @@ def random_question():
     difficulty = request.args.get('difficulty')
     difficulty = validate_difficulty(difficulty)
 
-    return render_template('random_question.html', difficulty=difficulty)
+    user_id = db.execute('SELECT user_id FROM users WHERE username = ?', session.get('username'))
+    if user_id:
+        user_id = user_id[0]['user_id']
+
+    return render_template('random_question.html', difficulty=difficulty, user_id=user_id)
+
+
+@app.route('/update_top_streak', methods=['POST'])
+def update_top_streak():
+    data = request.get_json()
+    user_id = data.get('user_id')
+    new_top_streak = data.get('new_top_streak')
+
+    return jsonify({
+        'message': 'Data recived',
+        'user_id': user_id,
+        'new_top_streak': new_top_streak
+    })
+
+
 
 
 @app.route('/question_by_group')
@@ -94,4 +113,6 @@ def account():
 def logout():
     session.clear()
     return render_template('success.html', message='Logged out')
+
+
             
