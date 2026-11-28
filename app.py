@@ -59,6 +59,10 @@ def account():
         if username:
             # get users info
             user_info = db.execute('SELECT * FROM users WHERE username = ?', username)
+            if not user_info:
+                return redirect('/logout')
+            user_info = user_info[0]
+            print(user_info)
             return render_template('account_info.html', user_info=user_info)
         # ask user to create account/login
         return render_template('login.html')
@@ -69,6 +73,7 @@ def account():
         return render_template('error.html', message='Please enter password and username')
     user = db.execute('SELECT * FROM users WHERE username = ?', username)
     if user:
+        user = user[0]
         # account already exists
         password_hash = user['password_hash']
         if not bcrypt.checkpw(password_plaintext.encode("utf-8"), password_hash):
@@ -83,4 +88,10 @@ def account():
         session['username'] = username
         return redirect('/account')
     return render_template('error.html', message='Could not create account.')
+
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    return render_template('success.html', message='Logged out')
             
