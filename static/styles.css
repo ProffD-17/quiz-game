@@ -101,4 +101,7 @@ body {
 }
 
 
-
+.form-group {
+    display: block;
+    margin: 10px;
+}

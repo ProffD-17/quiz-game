@@ -1,7 +1,8 @@
 # imports
-from flask import Flask, render_template, request, session
+from flask import Flask, render_template, request, session, redirect
 from flask_session import Session # for tracking if users are logged in
-from cs50 import SQL
+from cs50 import SQL # for db
+import bcrypt # for password hashing
 
 # configure app
 app = Flask(__name__)
@@ -61,4 +62,25 @@ def account():
             return render_template('account_info.html', user_info=user_info)
         # ask user to create account/login
         return render_template('login.html')
-
+    # else user has tried to login/register
+    username = request.form.get('username')
+    password_plaintext = request.form.get('password')
+    if (not username) or (not password_plaintext):
+        return render_template('error.html', message='Please enter password and username')
+    user = db.execute('SELECT * FROM users WHERE username = ?', username)
+    if user:
+        # account already exists
+        password_hash = user['password_hash']
+        if not bcrypt.checkpw(password_plaintext.encode("utf-8"), password_hash):
+            return render_template('error.html', message='Account exists and password is incorrect.')
+        # password is correct
+        session['username'] = username
+        return redirect('/account')
+    # make new account
+    password_hash = bcrypt.hashpw(password=password_plaintext.encode("utf-8"), salt=bcrypt.gensalt())
+    success = db.execute('INSERT INTO users (username, password_hash) VALUES (?, ?)', username, password_hash)
+    if success:
+        session['username'] = username
+        return redirect('/account')
+    return render_template('error.html', message='Could not create account.')
+            
