@@ -1,6 +1,7 @@
 // get question
 import { question } from "./status.js";
 
+// get functions to alter streak
 import { reset_streak } from "./streak.js";
 import { increment_streak } from "./streak.js";
 
@@ -35,6 +36,8 @@ function give_feedback(correct, answer) {
     } else {
         incorrect_answer();
     }
+    // dont let user submit another answer
+    check_answer_btn.classList.add('hide');
 }
 
 
@@ -46,11 +49,9 @@ function check_answer() {
     if (!question) {
         return;
     }
-    console.log('before checked  ', correct);
     // get users answer
     let user_answer = user_answer_input.value.toLowerCase();
     // get official answer from question
-    console.log('question:  ', question);
     let answer = question['answer'];
     let answer_lowercase = question['answer'].toLowerCase();
     // check users answer with offical answer and acceptible answers
@@ -73,7 +74,6 @@ function check_answer() {
     give_feedback(correct, answer)
     // question has been answered so next button should say next
     next_question_btn.innerHTML = 'Next';
-    console.log('after checked     ', correct)
 }
 
 // check offical answer with answer user given when check button clicked
@@ -81,7 +81,6 @@ check_answer_btn.addEventListener('click', check_answer);
 
 export function check_for_skip() {
     check_answer();
-    console.log('moving on   ', correct);
     if (!correct) {
         reset_streak();
     }

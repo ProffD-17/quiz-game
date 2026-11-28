@@ -9,7 +9,7 @@ import { update_question } from "./status.js";
 export async function new_random_question() {
     reset_flashcard();
     // get random question
-    let res = await fetch('https://anyguesser.com/api/v1/questions?difficulty=' + difficulty.toString());
+    let res = await fetch(`https://anyguesser.com/api/v1/questions?difficulty=${difficulty.toString()}`);
     let response_json = await res.json();
     let new_question = response_json['questions'][0];
     update_question(new_question);
