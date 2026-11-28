@@ -44,11 +44,13 @@ function give_feedback(correct, answer) {
 export let correct;
 
 // check answer in answer box with correct and acceptible answers
-function check_answer() {
+function check_answer({feedback = true}) {
+    console.log('clicked');
     correct = false;
     if (!question) {
         return;
     }
+    console.log('continued')
     // get users answer
     let user_answer = user_answer_input.value.toLowerCase();
     // get official answer from question
@@ -71,7 +73,10 @@ function check_answer() {
     } else {
         correct = true;
     }
-    give_feedback(correct, answer)
+    console.log(feedback);
+    if (feedback) {
+        give_feedback(correct, answer)
+    }
     // question has been answered so next button should say next
     next_question_btn.innerHTML = 'Next';
 }
@@ -80,7 +85,7 @@ function check_answer() {
 check_answer_btn.addEventListener('click', check_answer);
 
 export function check_for_skip() {
-    check_answer();
+    check_answer({feedback: false});
     if (!correct) {
         reset_streak();
     }

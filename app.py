@@ -39,11 +39,9 @@ def validate_difficulty(difficulty):
 def random_question():
     difficulty = request.args.get('difficulty')
     difficulty = validate_difficulty(difficulty)
-
     user_id = db.execute('SELECT user_id FROM users WHERE username = ?', session.get('username'))
     if user_id:
         user_id = user_id[0]['user_id']
-
     return render_template('random_question.html', difficulty=difficulty, user_id=user_id)
 
 
@@ -52,6 +50,13 @@ def update_top_streak():
     data = request.get_json()
     user_id = data.get('user_id')
     new_top_streak = data.get('new_top_streak')
+    print(type(user_id))
+    print(user_id)
+    print(type(new_top_streak))
+    print(new_top_streak)
+    # only update if there is a user logged in
+    if user_id:
+        db.execute('UPDATE users SET top_streak = ? WHERE user_id = ?', new_top_streak, user_id)
 
     return jsonify({
         'message': 'Data recived',
