@@ -7,17 +7,20 @@
 
 body {
     background-color: #E8E8E8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
+    padding: 0;
 }
 
-main {
+.flashcard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg {
     background-color: #F0F0F0;
     box-shadow: 10px 5px 5px rgba(21, 21, 21, 0.5);
     padding: 10px;
-    margin: 20px auto;
+    margin: 20px 15px;
     border-radius: 10px;
 }
 
@@ -70,4 +73,32 @@ main {
     padding-right: 5px;
     border-right: 2px solid #3B3B3B;
 }
+
+/* nav bar */
+.nav-list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #595959;
+    overflow: hidden;
+}
+
+.nav-list-item {
+    background-color: #595959;
+    float: left;
+}
+
+.nav-list-item:hover {
+    background-color: #404040;
+}
+
+.nav-link {
+    color: #FAFAFA;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    padding: 10px;
+}
+
+
 
