@@ -1,5 +1,4 @@
 // let user skip or move on to next question
-
 import { check_for_skip } from "./marker.js";
 import { new_random_question } from "./random_question.js";
 import { new_group_question } from "./question_by_group.js";
@@ -13,4 +12,5 @@ next_question_btn.addEventListener('click', () => {
     }
     // allow user to submit answer
     check_answer_btn.classList.remove('hide');
+    check_answer_btn.textContent = 'Reveal answer';
 });

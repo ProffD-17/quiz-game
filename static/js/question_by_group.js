@@ -9,12 +9,14 @@ async function get_question_by_category() {
     const res_json = await res.json();
     let new_question = res_json['questions'][0];
     update_question(new_question);
-    return question;
+    return new_question;
 }
 
 export async function new_group_question() {
     reset_flashcard();
-    display_question_info(await get_question_by_category());
+    let new_question = await get_question_by_category();
+    display_question_info(new_question);
+    console.log(question);
 }
 
 
