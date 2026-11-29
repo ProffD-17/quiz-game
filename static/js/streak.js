@@ -2,6 +2,7 @@
 let streak = 0;
 let top_streak = 0;
 
+
 function update_streak() {
     streak_p.innerHTML = 'Streak: ' + streak.toString();
     if (streak > top_streak) {
@@ -52,9 +53,16 @@ async function update_streak_db() {
     console.log('Response:    ', res_json);
 }
 
+
+// get users streaks from db so they aernt reset every time
 export async function set_streaks_from_db() {
     console.log(user_id);
     const res = await fetch(`/check_streak_info?user_id=${user_id}`);
     const streak_info = await res.json();
     console.log(streak_info);
+    streak = streak_info['streak'];
+    top_streak = streak_info['top_streak'];
+    streak_p.textContent = `Streak: ${streak}`;
+    top_streak_p.textContent = `Top streak: ${top_streak}`;
 }
+set_streaks_from_db();

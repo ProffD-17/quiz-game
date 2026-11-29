@@ -39,9 +39,7 @@ def validate_difficulty(difficulty):
 def random_question():
     difficulty = request.args.get('difficulty')
     difficulty = validate_difficulty(difficulty)
-    user_id = db.execute('SELECT user_id FROM users WHERE username = ?', session.get('username'))
-    if user_id:
-        user_id = user_id[0]['user_id']
+    user_id = session.get('user_id')
     return render_template('random_question.html', difficulty=difficulty, user_id=user_id)
 
 
@@ -100,7 +98,9 @@ def check_streak_info():
                 'streak': user_info['streak']
             })
     return jsonify({
-        'message': 'no valid user'
+        'message': 'no valid user',
+        'top_streak': 0,
+        'streak': 0
     })
 
 
