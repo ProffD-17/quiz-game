@@ -105,3 +105,11 @@ body {
     display: block;
     margin: 10px;
 }
+
+a.btn {
+    text-decoration: none;
+}
+
+main p {
+    margin: 10px auto;
+}

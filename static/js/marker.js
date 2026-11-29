@@ -45,12 +45,10 @@ export let correct;
 
 // check answer in answer box with correct and acceptible answers
 function check_answer({feedback = true}) {
-    console.log('clicked');
     correct = false;
     if (!question) {
         return;
     }
-    console.log('continued')
     // get users answer
     let user_answer = user_answer_input.value.toLowerCase();
     // get official answer from question
@@ -73,7 +71,6 @@ function check_answer({feedback = true}) {
     } else {
         correct = true;
     }
-    console.log(feedback);
     if (feedback) {
         give_feedback(correct, answer)
     }

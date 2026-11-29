@@ -50,18 +50,43 @@ def update_top_streak():
     data = request.get_json()
     user_id = data.get('user_id')
     new_top_streak = data.get('new_top_streak')
-    print(type(user_id))
-    print(user_id)
-    print(type(new_top_streak))
-    print(new_top_streak)
     # only update if there is a user logged in
+    updated = False
     if user_id:
-        db.execute('UPDATE users SET top_streak = ? WHERE user_id = ?', new_top_streak, user_id)
+        if db.execute('UPDATE users SET top_streak = ? WHERE user_id = ?', new_top_streak, user_id):
+            updated = True
+            print('updated ts')
+    else:
+        print('not updated ts but called')
 
     return jsonify({
         'message': 'Data recived',
         'user_id': user_id,
-        'new_top_streak': new_top_streak
+        'new_top_streak': new_top_streak,
+        'updated': updated
+    })
+
+
+@app.route('/update_streak', methods=['POST'])
+def update_streak():
+    data = request.get_json()
+    user_id = data.get('user_id')
+    new_streak = data.get('new_streak')
+    # only update if there is a user logged in
+    updated = False
+    if user_id:
+        if db.execute('UPDATE users SET streak = ? WHERE user_id = ?', new_streak, user_id):
+            updated = True
+            print('updated s')
+    else:
+        print('not updated s but called')
+        
+
+    return jsonify({
+        'message': 'Data recived',
+        'user_id': user_id,
+        'new_streak': new_streak,
+        'updated': updated
     })
 
 
@@ -72,21 +97,20 @@ def question_by_group():
     group_name = request.args.get('group')
     difficulty = request.args.get('difficulty')
     difficulty = validate_difficulty(difficulty)
-    return render_template('question_by_group.html', group_name=group_name, difficulty=difficulty)
+    return render_template('question_by_group.html', group_name=group_name, difficulty=difficulty, user_id=session.get('user_id'))
 
 
 @app.route('/account', methods=['GET', 'POST'])
 def account():
     if request.method == 'GET':
         # show user account info if logged in
-        username = session.get('username')
-        if username:
+        user_id = session.get('user_id')
+        if user_id:
             # get users info
-            user_info = db.execute('SELECT * FROM users WHERE username = ?', username)
+            user_info = db.execute('SELECT * FROM users WHERE user_id = ?', user_id)
             if not user_info:
                 return redirect('/logout')
             user_info = user_info[0]
-            print(user_info)
             return render_template('account_info.html', user_info=user_info)
         # ask user to create account/login
         return render_template('login.html')
@@ -103,13 +127,14 @@ def account():
         if not bcrypt.checkpw(password_plaintext.encode("utf-8"), password_hash):
             return render_template('error.html', message='Account exists and password is incorrect.')
         # password is correct
-        session['username'] = username
+        # store in session
+        session['user_id'] = user['user_id']
         return redirect('/account')
     # make new account
     password_hash = bcrypt.hashpw(password=password_plaintext.encode("utf-8"), salt=bcrypt.gensalt())
     success = db.execute('INSERT INTO users (username, password_hash) VALUES (?, ?)', username, password_hash)
     if success:
-        session['username'] = username
+        session['user_id'] = success[0]['user_id']
         return redirect('/account')
     return render_template('error.html', message='Could not create account.')
 

@@ -1,9 +1,11 @@
 {% extends 'layout.html' %}
 {% block body %}
 
-    <h1>Account info</h1>
-    <p>Username: {{ user_info['username'] }}</p>
-    <p>Record streak: {{ user_info['top_streak'] }}</p>
-    <a href="/logout" class="btn">Logout</a>
+    <main class="bg">
+        <h1>Account info</h1>
+        <p>Username: {{ user_info['username'] }}</p>
+        <p>Record streak: {{ user_info['top_streak'] }}</p>
+        <a href="/logout" class="btn" id="logout-button">Logout</a>
+    </main>
 
 {% endblock %}
