@@ -51,3 +51,10 @@ async function update_streak_db() {
     let res_json = await response.json()
     console.log('Response:    ', res_json);
 }
+
+export async function set_streaks_from_db() {
+    console.log(user_id);
+    const res = await fetch(`/check_streak_info?user_id=${user_id}`);
+    const streak_info = await res.json();
+    console.log(streak_info);
+}

@@ -45,6 +45,7 @@ def random_question():
     return render_template('random_question.html', difficulty=difficulty, user_id=user_id)
 
 
+# let js update users top streaks if they are logged in
 @app.route('/update_top_streak', methods=['POST'])
 def update_top_streak():
     data = request.get_json()
@@ -55,9 +56,6 @@ def update_top_streak():
     if user_id:
         if db.execute('UPDATE users SET top_streak = ? WHERE user_id = ?', new_top_streak, user_id):
             updated = True
-            print('updated ts')
-    else:
-        print('not updated ts but called')
 
     return jsonify({
         'message': 'Data recived',
@@ -67,6 +65,7 @@ def update_top_streak():
     })
 
 
+# let js update users streaks if they are logged in
 @app.route('/update_streak', methods=['POST'])
 def update_streak():
     data = request.get_json()
@@ -77,16 +76,31 @@ def update_streak():
     if user_id:
         if db.execute('UPDATE users SET streak = ? WHERE user_id = ?', new_streak, user_id):
             updated = True
-            print('updated s')
-    else:
-        print('not updated s but called')
-        
 
     return jsonify({
         'message': 'Data recived',
         'user_id': user_id,
         'new_streak': new_streak,
         'updated': updated
+    })
+
+
+# let js access users stored streak/top streak
+@app.route('/check_streak_info')
+def check_streak_info():
+    user_id = request.args.get('user_id')
+    if user_id:
+        user_info = db.execute('SELECT * FROM users WHERE user_id = ?', user_id)
+        if user_info:
+            user_info = user_info[0]
+            return jsonify({
+                'message': 'valid user',
+                'user_id': user_id,
+                'top_streak': user_info['top_streak'],
+                'streak': user_info['streak']
+            })
+    return jsonify({
+        'message': 'no valid user'
     })
 
 

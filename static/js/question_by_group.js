@@ -16,7 +16,7 @@ export async function new_group_question() {
     reset_flashcard();
     let new_question = await get_question_by_category();
     display_question_info(new_question);
-    console.log(question);
+    console.log(question['answer']);
 }
 
 
