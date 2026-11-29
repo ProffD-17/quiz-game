@@ -5,6 +5,7 @@ Test your knowledge with my flashcard style quiz game. Choose a difficulty and o
 
 ## How to play
 Hosted on pythonanywhere: https://proffd.pythonanywhere.com/
+
 You can make an account to keep track of your top score permanently or just play as a guest. 
 
 Then navigate your way to the homepage using the navbar at the top. Once you are on the homepage decide if you want to do questions by category or just random. Then pick a difficulty and press start quiz. The questions will appear one at a time and you put your answer in then press check. Once you are finnished with the question or want to skip(skipping resets streak) press the next question button. If you are logged in your streak and top streak will be saved when you log in again.
