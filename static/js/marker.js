@@ -1,3 +1,5 @@
+// for checking answers
+
 // get question
 import { question } from "./status.js";
 

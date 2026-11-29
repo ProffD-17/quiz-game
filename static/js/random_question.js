@@ -1,3 +1,5 @@
+// show random questions from the selected difficulty
+
 // get helper functions
 import { display_question_info, reset_flashcard } from "./helpers.js";
 // get the question variable
@@ -16,6 +18,8 @@ export async function new_random_question() {
     display_question_info(question);
     console.log(question['answer']); // so I can cheat ... I mean debug
 }
+
+
 if (gamemode === 'random') {
     new_random_question();
 }

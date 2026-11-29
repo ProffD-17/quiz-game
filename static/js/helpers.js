@@ -1,4 +1,4 @@
-
+// some general functions
 
 // show question, question category and question subtopic on fashcard
 export function display_question_info(question) {

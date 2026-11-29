@@ -1,3 +1,5 @@
+// logic for next question button
+
 // let user skip or move on to next question
 import { check_for_skip } from "./marker.js";
 import { new_random_question } from "./random_question.js";
